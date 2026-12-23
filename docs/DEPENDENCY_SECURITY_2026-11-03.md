@@ -7,10 +7,11 @@ Implementation and local validation only; this document is not an independent re
 
 **2026-12-23 update:** the versions chosen on November 3 had since picked up new advisories, so the lockfile was refreshed. The tables and checks below remain dated November 3.
 
-- next / eslint-config-next 16.4.3 -> 16.4.6; cesium 1.146.0 -> 1.148.1 with the matching CDN base; other transitive packages moved within their parents' ranges (`npm audit fix`, no `--force`, no overrides).
+- next / eslint-config-next 16.4.3 -> 16.5.3, which includes the [December 15 Next.js security release](https://nextjs.org/blog/december-2026-security-release) (fixed in 16.5.2; not all of it is in the npm audit data yet); cesium 1.146.0 -> 1.148.1 with the matching CDN base; other transitive packages moved within their parents' ranges (`npm audit fix`, no `--force`, no overrides).
+- `engines.node` is now `^22.23.4 || ^24.22.1`. The earlier open-ended range made Vercel ignore the project's Node 24.x setting and build with Node 26.
 - `npm audit` on December 23: 20 affected packages -> 9 (8 High, 1 Moderate); `main` reports 39. All 9 come from `cheerio@1.2.0` (latest) through domutils, parse5 and css-what, which have no patched release inside cheerio's ranges. cheerio only parses pages fetched from the fixed host `www.data.jma.go.jp` in `/api/rainwater/rainfall`. These findings are not accepted here.
 - The `next dev --webpack` HTTP 500 on `/tools/plateau-shadow` no longer occurs with Cesium 1.148.1.
-- Checks (Node 22.24.0 / npm 11.19.1, Chromium 158): `npm ci`, `tsc --noEmit`, `npm run build` PASS; Cesium smoke PASS for the production build and webpack development; state regression 41 checkpoints identical to `2b29318`; `eslint` unchanged from `2b29318` (30 errors, 37 warnings, pre-existing).
+- Checks (Node 24.24.0 / npm 11.19.1, Chromium 158): `npm ci`, `tsc --noEmit`, `npm run build` PASS; Cesium smoke PASS for the production build and webpack development; state regression 41 checkpoints identical to `2b29318`; `eslint` unchanged from `2b29318` (30 errors, 37 warnings, pre-existing).
 - Not run: live map/3D tiles, live JMA/MLIT data, native PDF output, real devices.
 
 Follow-up to the independent review of `aa75ccf606a81871549482b78b748cef0bbd26ad`: **BLOCKED remains**. The Cesium production asset-path defect is corrected below; lint, development minimatch, a newly reproduced webpack/Cesium export incompatibility, Human checks and production-trigger verification remain open. See [follow-up evidence](security/2026-11-03/review-followup.json).

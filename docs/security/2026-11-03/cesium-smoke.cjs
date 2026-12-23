@@ -50,7 +50,7 @@ const local=process.env.CESIUM_TEST_ORIGIN||'http://127.0.0.1:3102';
   try{await page.waitForFunction(()=>window.__cesiumWorkers.some(w=>w.messages>0&&w.baseUrls.length>0),{},{timeout:15000});waitResult='worker response received';}catch(e){waitResult='worker response timeout';}
   const workers=await page.evaluate(()=>window.__cesiumWorkers);
   const canvases=await page.locator('.cesium-widget canvas').count();
-  const result={stage,browser:browser.version(),mode:(stage==='webpack-dev'?'Next webpack development':'Next Turbopack production')+' bundle; real installed Cesium 1.146 assets fulfilled locally; synthetic imagery/empty tileset; all other external requests blocked',waitResult,canvases,workers,served,blocked,failures,errors,consoleErrors};
+  const result={stage,browser:browser.version(),mode:(stage==='webpack-dev'?'Next webpack development':'Next Turbopack production')+' bundle; real installed Cesium '+JSON.parse(fs.readFileSync(path.resolve(assets,'../../package.json'),'utf8')).version+' assets fulfilled locally; synthetic imagery/empty tileset; all other external requests blocked',waitResult,canvases,workers,served,blocked,failures,errors,consoleErrors};
   fs.writeFileSync(path.join(output,`cesium-${stage}.json`),JSON.stringify(result,null,2));
   await page.screenshot({path:path.join(output,`cesium-${stage}.png`),fullPage:true});
   console.log(JSON.stringify({stage,waitResult,canvases,workers,servedCount:served.length,blocked,failures,errors,consoleErrors},null,2));

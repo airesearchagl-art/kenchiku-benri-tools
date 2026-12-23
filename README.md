@@ -7,7 +7,7 @@ The security update was validated with Node.js 24.22.1. Install the locked
 dependencies with `npm ci` before running the application.
 
 See [the November 2026 dependency security update](docs/DEPENDENCY_SECURITY_2026-11-03.md)
-for validation results, remaining development-only findings, and local checks.
+for validation results, remaining findings, and local checks.
 
 First, run the development server:
 
