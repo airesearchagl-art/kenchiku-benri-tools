@@ -1,7 +1,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
 const stage=process.argv[2]||'after';
-const base='https://cesium.com/downloads/cesiumjs/releases/1.146/Build/Cesium/';
+// Read the CDN base from next.config.ts so this check follows the configured Cesium version.
+const base=fs.readFileSync(path.resolve(__dirname,'../../..','next.config.ts'),'utf8').match(/CESIUM_BASE_URL:\s*"([^"]+)"/)[1];
 const assets=path.resolve(__dirname,'../../..','node_modules/cesium/Build/Cesium');
 const output=path.resolve(process.env.CESIUM_EVIDENCE_DIR || process.cwd());
 fs.mkdirSync(output,{recursive:true});

@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     // Shared by Turbopack production builds and webpack development builds.
     // Keep workers and static assets aligned with the installed Cesium version.
     define: {
-      CESIUM_BASE_URL: "https://cesium.com/downloads/cesiumjs/releases/1.146/Build/Cesium/",
+      CESIUM_BASE_URL: "https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/",
     },
   },
 };
